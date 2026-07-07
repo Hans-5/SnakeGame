@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNAKE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt-wrapper">
+    <canvas id="gameCanvas" width="560" height="624"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  <div class="dpad">
+    <button class="dpad-btn dpad-up"    data-key="ArrowUp">▲</button>
+    <button class="dpad-btn dpad-left"  data-key="ArrowLeft">◀</button>
+    <div   class="dpad-center"></div>
+    <button class="dpad-btn dpad-right" data-key="ArrowRight">▶</button>
+    <button class="dpad-btn dpad-down"  data-key="ArrowDown">▼</button>
+  </div>
+  <script src="js/lang.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/classic.js"></script>
+  <script src="js/survival.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Wire D-pad buttons to keyboard events
+    document.querySelectorAll('.dpad-btn[data-key]').forEach(btn => {
+      const key = btn.dataset.key;
+      const dn = () => document.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles:true}));
+      const up = () => document.dispatchEvent(new KeyboardEvent('keyup',   {key, bubbles:true}));
+      btn.addEventListener('mousedown',  e => { e.preventDefault(); dn(); });
+      btn.addEventListener('mouseup',    e => { e.preventDefault(); up(); });
+      btn.addEventListener('mouseleave', e => { up(); });
+      btn.addEventListener('touchstart', e => { e.preventDefault(); dn(); });
+      btn.addEventListener('touchend',   e => { e.preventDefault(); up(); });
+    });
+  </script>
+</body>
+</html>
