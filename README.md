@@ -4,6 +4,8 @@ A retro browser snake game with two game modes, procedural chiptune music, and a
 
 🔗 **Live Demo → [hans-5.github.io/SnakeGame](https://hans-5.github.io/SnakeGame/)**
 
+<img width="638" height="873" alt="image" src="https://github.com/user-attachments/assets/3c8eea95-7d2d-4c4f-9f01-b72a42fbcd72" />
+
 ---
 
 ## What This Project Does
